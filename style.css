@@ -1,0 +1,389 @@
+:root {
+    --bg-color: #120516;
+    --text-primary: #f0f0f0;
+    --text-secondary: #c5a0d6;
+    --accent-purple: #bd00ff;
+    --accent-purple-glow: rgba(189, 0, 255, 0.6);
+    --accent-copper: #ff8c00;
+    --accent-copper-glow: rgba(255, 140, 0, 0.6);
+    --font-heading: 'VT323', monospace;
+    --font-body: 'Space Mono', monospace;
+    --scanline-color: rgba(18, 16, 16, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    text-transform: uppercase;
+    /* RETRO TERMINAL VIBE */
+}
+
+/* CRT EFFECTS */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.6) 100%);
+    pointer-events: none;
+    z-index: 900;
+}
+
+.scanline {
+    width: 100%;
+    height: 100vh;
+    z-index: 900;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0),
+            rgba(255, 255, 255, 0) 50%,
+            rgba(0, 0, 0, 0.2) 50%,
+            rgba(0, 0, 0, 0.2));
+    background-size: 100% 4px;
+    position: fixed;
+    pointer-events: none;
+    animation: scanlineScroll 0.2s linear infinite;
+    /* Increased jitter */
+}
+
+@keyframes scanlineScroll {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 4px;
+    }
+}
+
+/* Background Animation Canvas */
+#bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.8;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+.logo {
+    font-family: var(--font-heading);
+    color: var(--accent-copper);
+    text-shadow: 2px 2px 0px var(--accent-purple);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s steps(4);
+}
+
+/* Layout Utilities */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 100px 0;
+    border-bottom: 2px solid var(--accent-purple);
+}
+
+/* Header & Nav */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(18, 5, 22, 0.9);
+    border-bottom: 2px solid var(--accent-copper);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    animation: flicker 4s infinite;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.nav-links a:hover {
+    color: var(--accent-purple);
+    text-shadow: 0 0 10px var(--accent-purple-glow);
+    text-decoration: line-through;
+    /* Edgy */
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: none;
+}
+
+.greeting {
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+}
+
+.name {
+    font-size: 6rem;
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+    color: var(--text-primary);
+}
+
+.name::before,
+.name::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+
+.name::before {
+    left: 2px;
+    text-shadow: -1px 0 var(--accent-purple);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.name::after {
+    left: -2px;
+    text-shadow: -1px 0 var(--accent-copper);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--accent-copper);
+    margin-bottom: 40px;
+}
+
+.btn.primary {
+    padding: 15px 40px;
+    background-color: transparent;
+    border: 2px solid var(--accent-purple);
+    color: var(--accent-purple);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: 4px 4px 0px var(--accent-copper);
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn.primary:hover {
+    background-color: var(--accent-purple);
+    color: #000;
+    box-shadow: 2px 2px 0px var(--accent-copper);
+    transform: translate(2px, 2px);
+}
+
+/* About & Expertise - Brutalist Design */
+.section-title {
+    font-size: 3.5rem;
+    margin-bottom: 40px;
+    text-align: left;
+    border-left: 10px solid var(--accent-copper);
+    padding-left: 20px;
+    line-height: 1;
+}
+
+.brutalist-box {
+    border: 2px solid var(--text-secondary);
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.bio {
+    text-align: left;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    max-width: none;
+}
+
+.bio strong {
+    color: var(--accent-purple);
+    text-decoration: underline wavy var(--accent-copper);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: transparent;
+    padding: 20px;
+    border: 2px solid var(--accent-copper);
+    box-shadow: 8px 8px 0px var(--accent-purple);
+    transition: transform 0.1s steps(2);
+}
+
+.card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0px var(--accent-purple);
+    background: rgba(189, 0, 255, 0.1);
+}
+
+.card h3 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    text-shadow: none;
+}
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Contact */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.contact-item {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    border: 1px solid var(--text-secondary);
+    padding: 10px 20px;
+    width: 100%;
+    text-align: center;
+}
+
+.contact-item:hover {
+    background: var(--accent-copper);
+    color: #000;
+    border-color: var(--accent-copper);
+}
+
+/* Specs List */
+.specs-list {
+    list-style: none;
+    padding: 0;
+    font-family: 'Space Mono', monospace;
+    color: var(--text-color);
+}
+
+.specs-list li {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    border-bottom: 1px dashed var(--accent-copper);
+    padding-bottom: 0.2rem;
+}
+
+.specs-list li strong {
+    color: var(--accent-purple);
+    margin-right: 1rem;
+}
+
+/* Footer */
+footer {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    background: #000;
+}
+
+/* Animations */
+@keyframes flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 5px var(--accent-copper-glow);
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(12px, 9999px, 85px, 0);
+    }
+
+    100% {
+        clip: rect(65px, 9999px, 19px, 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0% {
+        clip: rect(65px, 9999px, 100px, 0);
+    }
+
+    100% {
+        clip: rect(5px, 9999px, 34px, 0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .name {
+        font-size: 3.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
